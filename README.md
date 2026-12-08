@@ -14,9 +14,9 @@ A structured collection of C programming exercises, from fundamentals to memory 
 | [06-Two-Dimensional-Arrays](06-Two-Dimensional-Arrays/) | Matrix operations and algorithms | 63–74 |
 | [07-Strings](07-Strings/) | String manipulation and analysis | 75–86 |
 | [08-Pointers-and-Dynamic-Memory](08-Pointers-and-Dynamic-Memory/) | Pointers, allocation, function pointers | 87–98 |
-| 09-Structures-Unions-and-Enums | User-defined data types | 99–108 |
-| 10-Bitwise-Manipulation | Bitwise operators | 109–114 |
-| 11-File-Handling-and-Preprocessor | Files, macros, conditional compilation | 115–120 |
+| [09-Structures-Unions-and-Enums](09-Structures-Unions-and-Enums/) | User-defined data types | 99–108 |
+| [10-Bitwise-Manipulation](10-Bitwise-Manipulation/) | Bitwise operators | 109–114 |
+| [11-File-Handling-and-Preprocessor](11-File-Handling-and-Preprocessor/) | Files, macros, conditional compilation | 115–120 |
 
 ## Compile and run
 
