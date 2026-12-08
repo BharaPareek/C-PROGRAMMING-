@@ -10,14 +10,13 @@ static int nearlyEqual(double a, double b) {
 int main(void) {
     double a, b, c, x, y, z;
     printf("Enter three side lengths: ");
-    if (scanf("%lf %lf %lf", &a, &b, &c) != 3 || !isfinite(a) || !isfinite(b) ||
-        !isfinite(c)) {
+    if (scanf("%lf %lf %lf", &a, &b, &c) != 3 || !isfinite(a) || !isfinite(b) || !isfinite(c)) {
         puts("Invalid side input.");
         return 1;
     }
 
-    if (a <= 0.0 || b <= 0.0 || c <= 0.0 || (long double)a + b <= c ||
-        (long double)a + c <= b || (long double)b + c <= a) {
+    if (a <= 0.0 || b <= 0.0 || c <= 0.0 || (long double)a + b <= c || (long double)a + c <= b ||
+        (long double)b + c <= a) {
         puts("Invalid triangle by sides.");
     } else if (nearlyEqual(a, b) && nearlyEqual(b, c)) {
         puts("Valid equilateral triangle.");
@@ -28,8 +27,7 @@ int main(void) {
     }
 
     printf("Enter three angles in degrees: ");
-    if (scanf("%lf %lf %lf", &x, &y, &z) != 3 || !isfinite(x) || !isfinite(y) ||
-        !isfinite(z)) {
+    if (scanf("%lf %lf %lf", &x, &y, &z) != 3 || !isfinite(x) || !isfinite(y) || !isfinite(z)) {
         puts("Invalid angle input.");
         return 1;
     }
