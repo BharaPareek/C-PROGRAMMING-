@@ -16,7 +16,7 @@ void printBinary(unsigned int value) {
     }
     if (!started)
         putchar('0');
-    putchar('\\n');
+    putchar('\n');
 }
 
 int main(void) {
@@ -24,7 +24,8 @@ int main(void) {
     char *end;
     unsigned long parsed;
     unsigned int value = 0;
-    char binary[sizeof(unsigned int) * CHAR_BIT + 1];
+    char binary[sizeof(unsigned int) * CHAR_BIT + 2];
+    size_t length;
 
     printf("Enter a non-negative decimal integer: ");
     if (scanf("%127s", decimalInput) != 1 || decimalInput[0] == '-')
@@ -32,7 +33,7 @@ int main(void) {
 
     errno = 0;
     parsed = strtoul(decimalInput, &end, 10);
-    if (errno == ERANGE || end == decimalInput || *end != '\\0' ||
+    if (errno == ERANGE || end == decimalInput || *end != '\0' ||
         parsed > UINT_MAX) {
         puts("Invalid or out-of-range decimal integer.");
         return 1;
@@ -41,11 +42,28 @@ int main(void) {
     printf("Binary: ");
     printBinary((unsigned int)parsed);
 
+    /* Consume the remainder of the decimal input line before using fgets. */
+    int character;
+    while ((character = getchar()) != '\n' && character != EOF) {
+    }
+
     printf("Enter a binary number: ");
-    if (scanf("%s", binary) != 1)
+    if (fgets(binary, sizeof binary, stdin) == NULL)
         return 1;
 
-    for (size_t i = 0; binary[i] != '\\0'; i++) {
+    length = strcspn(binary, "\r\n");
+    if (binary[length] == '\0' && length == sizeof binary - 1) {
+        puts("Binary input is too long.");
+        return 1;
+    }
+    binary[length] = '\0';
+
+    if (length == 0 || length > sizeof(unsigned int) * CHAR_BIT) {
+        puts("Binary input has an invalid length.");
+        return 1;
+    }
+
+    for (size_t i = 0; i < length; i++) {
         if (binary[i] != '0' && binary[i] != '1') {
             puts("Invalid binary input.");
             return 1;
@@ -58,6 +76,6 @@ int main(void) {
         value = value * 2u + bit;
     }
 
-    printf("Decimal: %u\\n", value);
+    printf("Decimal: %u\n", value);
     return 0;
 }
