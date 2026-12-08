@@ -1,20 +1,36 @@
+/* Problem 58: Move all zeros to the end while preserving non-zero order. */
+#include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
+
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n < 0)
+    if (scanf("%d", &n) != 1 || n < 0 ||
+        (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
-    int a[n ? n : 1];
-    for (int i = 0; i < n; i++)
-        if (scanf("%d", &a[i]) != 1)
+
+    int *array = malloc((size_t)(n ? n : 1) * sizeof *array);
+    if (array == NULL) {
+        perror("malloc");
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d", &array[i]) != 1) {
+            free(array);
             return 1;
-    int w = 0;
-    for (int r = 0; r < n; r++)
-        if (a[r] != 0)
-            a[w++] = a[r];
-    while (w < n)
-        a[w++] = 0;
+        }
+    }
+
+    int writeIndex = 0;
+    for (int readIndex = 0; readIndex < n; readIndex++)
+        if (array[readIndex] != 0)
+            array[writeIndex++] = array[readIndex];
+    while (writeIndex < n)
+        array[writeIndex++] = 0;
+
     for (int i = 0; i < n; i++)
-        printf("%d ", a[i]);
-    puts("");
+        printf("%d ", array[i]);
+    putchar('\n');
+    free(array);
     return 0;
 }

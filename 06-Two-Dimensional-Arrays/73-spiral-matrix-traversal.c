@@ -1,32 +1,53 @@
+/* Problem 73: Print a matrix in clockwise spiral order. */
+#include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
+
 int main(void) {
-    int r, c;
-    if (scanf("%d%d", &r, &c) != 2 || r <= 0 || c <= 0)
+    int rows, columns;
+    if (scanf("%d%d", &rows, &columns) != 2 ||
+        rows <= 0 || columns <= 0 ||
+        (size_t)rows > SIZE_MAX / (size_t)columns)
         return 1;
-    int a[r][c];
-    for (int i = 0; i < r; i++)
-        for (int j = 0; j < c; j++)
-            if (scanf("%d", &a[i][j]) != 1)
-                return 1;
-    int top = 0, bottom = r - 1, left = 0, right = c - 1;
+
+    size_t cells = (size_t)rows * columns;
+    if (cells > SIZE_MAX / sizeof(int))
+        return 1;
+    int *matrix = malloc(cells * sizeof *matrix);
+    if (matrix == NULL) {
+        perror("malloc");
+        return 1;
+    }
+
+    for (size_t i = 0; i < cells; i++)
+        if (scanf("%d", &matrix[i]) != 1) {
+            free(matrix);
+            return 1;
+        }
+
+    int top = 0, bottom = rows - 1, left = 0, right = columns - 1;
     while (top <= bottom && left <= right) {
-        for (int j = left; j <= right; j++)
-            printf("%d ", a[top][j]);
+        for (int column = left; column <= right; column++)
+            printf("%d ", matrix[(size_t)top * columns + column]);
         top++;
-        for (int i = top; i <= bottom; i++)
-            printf("%d ", a[i][right]);
+
+        for (int row = top; row <= bottom; row++)
+            printf("%d ", matrix[(size_t)row * columns + right]);
         right--;
+
         if (top <= bottom) {
-            for (int j = right; j >= left; j--)
-                printf("%d ", a[bottom][j]);
+            for (int column = right; column >= left; column--)
+                printf("%d ", matrix[(size_t)bottom * columns + column]);
             bottom--;
         }
         if (left <= right) {
-            for (int i = bottom; i >= top; i--)
-                printf("%d ", a[i][left]);
+            for (int row = bottom; row >= top; row--)
+                printf("%d ", matrix[(size_t)row * columns + left]);
             left++;
         }
     }
-    puts("");
+    putchar('\n');
+
+    free(matrix);
     return 0;
 }
