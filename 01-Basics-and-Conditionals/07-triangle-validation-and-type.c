@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 static int nearlyEqual(double a, double b) {
-    double scale = fmax(1.0, fmax(fabs(a), fabs(b)));
+    double scale = fmax(fabs(a), fabs(b));
     return fabs(a - b) <= 1e-9 * scale;
 }
 
