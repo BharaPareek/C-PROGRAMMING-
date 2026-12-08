@@ -6,8 +6,11 @@
 int main(void) {
     double a, b, c;
     printf("Enter a, b, c: ");
-    if (scanf("%lf %lf %lf", &a, &b, &c) != 3 || !isfinite(a) || !isfinite(b) || !isfinite(c) ||
-        a == 0.0) {
+    if (scanf("%lf %lf %lf", &a, &b, &c) != 3) {
+        puts("Invalid input: enter three numeric coefficients.");
+        return 1;
+    }
+    if (!isfinite(a) || !isfinite(b) || !isfinite(c) || a == 0.0) {
         puts("Invalid input: coefficients must be finite and a must be non-zero.");
         return 1;
     }
