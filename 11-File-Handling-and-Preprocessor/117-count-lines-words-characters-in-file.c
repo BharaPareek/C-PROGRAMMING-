@@ -16,7 +16,7 @@ int main(void) {
 
     while ((character = fgetc(file)) != EOF) {
         characters++;
-        if (character == '\\n')
+        if (character == '\n')
             lines++;
 
         if (isspace((unsigned char)character)) {
@@ -38,10 +38,10 @@ int main(void) {
         return 1;
     }
 
-    if (characters > 0 && lastCharacter != '\\n')
+    if (characters > 0 && lastCharacter != '\n')
         lines++;
 
-    printf("Characters=%llu\\nWords=%llu\\nLines=%llu\\n",
+    printf("Characters=%llu\nWords=%llu\nLines=%llu\n",
            characters, words, lines);
     return 0;
 }
