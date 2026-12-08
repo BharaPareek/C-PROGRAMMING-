@@ -18,9 +18,8 @@ void printBinary(unsigned int value) {
 }
 
 int main(void) {
-    unsigned int decimal;
-    char binary[sizeof(unsigned int) * CHAR_BIT + 1];
-    unsigned int value = 0;
+    unsigned int decimal, value = 0;
+    char binary[1024];
 
     printf("Enter a non-negative decimal integer: ");
     if (scanf("%u", &decimal) != 1)
@@ -29,7 +28,7 @@ int main(void) {
     printBinary(decimal);
 
     printf("Enter a binary number: ");
-    if (scanf("%s", binary) != 1)
+    if (scanf("%1023s", binary) != 1)
         return 1;
 
     if (strlen(binary) > sizeof(unsigned int) * CHAR_BIT) {
