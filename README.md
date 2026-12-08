@@ -8,7 +8,7 @@ A structured collection of C programming exercises, from fundamentals to memory 
 |---|---|---:|
 | [01-Basics-and-Conditionals](01-Basics-and-Conditionals/) | Conditions, operators, switch-case | 1–10 |
 | [02-Loops-and-Number-Theory](02-Loops-and-Number-Theory/) | Loops and number properties | 11–25 |
-| 03-Patterns | Star, number, and alphabet patterns | 26–35 |
+| [03-Patterns](03-Patterns/) | Star, number, and alphabet patterns | 26–35 |
 | 04-Functions-and-Recursion | Functions and recursive problem solving | 36–47 |
 | 05-One-Dimensional-Arrays | Searching, sorting, and array algorithms | 48–62 |
 | 06-Two-Dimensional-Arrays | Matrices | 63–74 |
