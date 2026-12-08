@@ -1,51 +1,33 @@
-name: Format C source files
+name: C Format Check
 
 on:
   workflow_dispatch:
   pull_request:
-    branches:
-      - main
-    paths:
-      - '**.c'
-      - '.clang-format'
-      - '.github/workflows/format-c.yml'
-  push:
-    branches:
-      - portfolio/formatting-and-readme
+    branches: [main]
     paths:
       - '**.c'
       - '.clang-format'
       - '.github/workflows/format-c.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   clang-format:
+    name: Check C formatting
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
-          fetch-depth: 0
 
       - name: Install clang-format
         run: |
           sudo apt-get update
           sudo apt-get install -y clang-format
 
-      - name: Format all C programs
-        run: find . -type f -name '*.c' -print0 | xargs -0 -r clang-format -i
-
-      - name: Commit formatting changes
+      - name: Verify formatting
+        shell: bash
         run: |
-          if git diff --quiet; then
-            echo "All C files already match the configured format."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- '*.c'
-          git commit -m "style: format all C programs consistently"
-          git push
+          set -euo pipefail
+          find . -type f -name '*.c' -print0 |
+            xargs -0 -r clang-format --dry-run --Werror
