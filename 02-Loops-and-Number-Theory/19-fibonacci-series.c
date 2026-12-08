@@ -1,22 +1,26 @@
-/* Problem 19: Generate the first N Fibonacci terms iteratively. */
-#include <limits.h>
+/* Problem 19: Generate the first N Fibonacci terms iteratively.
+   The first 94 terms (F0 through F93) fit in unsigned long long. */
 #include <stdio.h>
+
 int main(void) {
-    int n;
-    unsigned long long a = 0, b = 1;
+    int terms;
+    unsigned long long previous = 0, current = 1;
+
     printf("Enter number of terms (1-94): ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > 94)
+    if (scanf("%d", &terms) != 1 || terms < 1 || terms > 94) {
+        puts("Please enter a term count from 1 to 94.");
         return 1;
-    for (int i = 0; i < n; i++) {
-        printf("%llu ", a);
-        if (i + 1 < n) {
-            if (ULLONG_MAX - a < b) {
-                puts("\nValue limit reached.");
-                break;
-            }
-            unsigned long long next = a + b;
-            a = b;
-            b = next;
+    }
+
+    for (int i = 0; i < terms; i++) {
+        printf("%llu", previous);
+        if (i + 1 < terms)
+            putchar(' ');
+
+        if (i + 1 < terms) {
+            unsigned long long next = previous + current;
+            previous = current;
+            current = next;
         }
     }
     putchar('\n');
