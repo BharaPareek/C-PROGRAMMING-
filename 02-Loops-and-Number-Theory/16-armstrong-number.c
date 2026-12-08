@@ -27,7 +27,7 @@ int main(void) {
 
     errno = 0;
     number = strtoull(input, &end, 10);
-    if (errno == ERANGE || end == input || *end != '\\0') {
+    if (errno == ERANGE || end == input || *end != '\0') {
         puts("Invalid or out-of-range integer.");
         return 1;
     }
