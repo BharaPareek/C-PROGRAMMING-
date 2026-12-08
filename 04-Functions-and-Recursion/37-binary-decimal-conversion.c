@@ -1,46 +1,55 @@
-/* Problem 37: Convert binary to decimal and decimal to binary. */
+/* Problem 37: Convert between decimal and binary representations. */
 #include <limits.h>
 #include <stdio.h>
+#include <string.h>
 
-unsigned long long decimalToBinary(unsigned int n) {
-    unsigned long long result = 0, place = 1;
-    do {
-        result += (n % 2) * place;
-        n /= 2;
-        place *= 10;
-    } while (n != 0);
-    return result;
+void printBinary(unsigned int value) {
+    int started = 0;
+    for (int bit = (int)(sizeof value * CHAR_BIT) - 1; bit >= 0; bit--) {
+        unsigned int digit = (value >> bit) & 1u;
+        if (digit)
+            started = 1;
+        if (started)
+            putchar(digit ? '1' : '0');
+    }
+    if (!started)
+        putchar('0');
+    putchar('\n');
 }
+
 int main(void) {
     unsigned int decimal;
-    unsigned long long binary;
-    unsigned long long place = 1;
+    char binary[sizeof(unsigned int) * CHAR_BIT + 1];
     unsigned int value = 0;
-    int valid = 1;
 
     printf("Enter a non-negative decimal integer: ");
     if (scanf("%u", &decimal) != 1)
         return 1;
-    printf("Binary: %llu\n", decimalToBinary(decimal));
+    printf("Binary: ");
+    printBinary(decimal);
 
     printf("Enter a binary number: ");
-    if (scanf("%llu", &binary) != 1)
+    if (scanf("%s", binary) != 1)
         return 1;
-    if (binary == 0)
-        valid = 1;
-    while (binary != 0) {
-        unsigned int digit = (unsigned int)(binary % 10);
-        if (digit > 1 || place > UINT_MAX || (digit && value > UINT_MAX - place)) {
-            valid = 0;
-            break;
-        }
-        value += digit * (unsigned int)place;
-        binary /= 10;
-        place *= 2;
+
+    if (strlen(binary) > sizeof(unsigned int) * CHAR_BIT) {
+        puts("Binary input is too long for unsigned int.");
+        return 1;
     }
-    if (valid)
-        printf("Decimal: %u\n", value);
-    else
-        puts("Invalid binary input or value exceeds unsigned int range.");
+
+    for (size_t i = 0; binary[i] != '\0'; i++) {
+        if (binary[i] != '0' && binary[i] != '1') {
+            puts("Invalid binary input.");
+            return 1;
+        }
+        unsigned int bit = (unsigned int)(binary[i] - '0');
+        if (value > (UINT_MAX - bit) / 2u) {
+            puts("Binary value exceeds the unsigned int range.");
+            return 1;
+        }
+        value = value * 2u + bit;
+    }
+
+    printf("Decimal: %u\n", value);
     return 0;
 }
