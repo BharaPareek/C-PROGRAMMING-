@@ -49,6 +49,9 @@ jobs:
             mapfile -d '' files < <(git ls-files -z '*.c')
           elif [[ "$EVENT_NAME" == "push" ]]; then
             mapfile -d '' files < <(git diff --name-only -z "$BEFORE_SHA" "$CURRENT_SHA" -- '*.c')
+            if (( ${#files[@]} == 0 )); then
+              mapfile -d '' files < <(git ls-files -z '*.c')
+            fi
           else
             mapfile -d '' files < <(git ls-files -z '*.c')
           fi
