@@ -6,8 +6,8 @@
 int main(void) {
     double a, b, c;
     printf("Enter a, b, c: ");
-    if (scanf("%lf %lf %lf", &a, &b, &c) != 3 || !isfinite(a) || !isfinite(b) || !isfinite(c) ||
-        a == 0.0) {
+    if (scanf("%lf %lf %lf", &a, &b, &c) != 3 || !isfinite(a) || !isfinite(b) ||
+        !isfinite(c) || a == 0.0) {
         puts("Invalid input: coefficients must be finite and a must be non-zero.");
         return 1;
     }
@@ -34,7 +34,8 @@ int main(void) {
     } else {
         long double real = -bn / (2.0L * an);
         long double imag = sqrtl(-discriminant) / (2.0L * fabsl(an));
-        printf("Complex roots: %.6Lf + %.6Lfi and %.6Lf - %.6Lfi\n", real, imag, real, imag);
+        printf("Complex roots: ");
+        printf("%.6Lf + %.6Lfi and %.6Lf - %.6Lfi\n", real, imag, real, imag);
     }
     return 0;
 }
