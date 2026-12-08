@@ -9,13 +9,13 @@ int main(void) {
         return 1;
     }
 
-    unsigned long long characters = 0, words = 0, lines = 0;
+    unsigned long long bytes = 0, words = 0, lines = 0;
     int character;
     int inWord = 0;
     int lastCharacter = EOF;
 
     while ((character = fgetc(file)) != EOF) {
-        characters++;
+        bytes++;
         if (character == '\n')
             lines++;
 
@@ -38,9 +38,9 @@ int main(void) {
         return 1;
     }
 
-    if (characters > 0 && lastCharacter != '\n')
+    if (bytes > 0 && lastCharacter != '\n')
         lines++;
 
-    printf("Characters=%llu\nWords=%llu\nLines=%llu\n", characters, words, lines);
+    printf("Bytes=%llu\nWords=%llu\nLines=%llu\n", bytes, words, lines);
     return 0;
 }
