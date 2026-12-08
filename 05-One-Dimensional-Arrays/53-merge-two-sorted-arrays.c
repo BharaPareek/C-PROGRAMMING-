@@ -1,5 +1,6 @@
 /* Problem 53: Merge two already-sorted arrays into one sorted array. */
 #include <limits.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 
