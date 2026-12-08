@@ -1,0 +1,42 @@
+name: C Program Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-all:
+    name: Compile all standalone C programs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up GCC
+        run: |
+          gcc --version
+          find . -name '*.c' -type f | sort > /tmp/c-sources.txt
+          count=$(wc -l < /tmp/c-sources.txt)
+          echo "Found $count C source files."
+          test "$count" -eq 120
+
+      - name: Compile every program with warnings enabled
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/c-build
+          while IFS= read -r source; do
+            name=$(basename "${source%.c}")
+            echo "::group::Compiling $source"
+            gcc -std=c11 -Wall -Wextra -Wpedantic "$source" -lm -o "/tmp/c-build/$name"
+            echo "::endgroup::"
+          done < /tmp/c-sources.txt
+
+      - name: Report build summary
+        run: echo "Successfully compiled all 120 standalone C programs."
