@@ -1,8 +1,8 @@
 /* Problem 66: Multiply compatible matrices using checked dynamic allocation. */
+#include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <limits.h>
 
 static int checkedAdd(long long a, long long b, long long *result) {
     if ((b > 0 && a > LLONG_MAX - b) ||
