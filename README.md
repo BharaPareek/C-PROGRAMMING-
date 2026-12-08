@@ -12,7 +12,7 @@ A structured collection of C programming exercises, from fundamentals to memory 
 | [04-Functions-and-Recursion](04-Functions-and-Recursion/) | Functions and recursive problem solving | 36–47 |
 | [05-One-Dimensional-Arrays](05-One-Dimensional-Arrays/) | Searching, sorting, and array algorithms | 48–62 |
 | [06-Two-Dimensional-Arrays](06-Two-Dimensional-Arrays/) | Matrix operations and algorithms | 63–74 |
-| 07-Strings | String manipulation and analysis | 75–86 |
+| [07-Strings](07-Strings/) | String manipulation and analysis | 75–86 |
 | 08-Pointers-and-Dynamic-Memory | Pointers, allocation, function pointers | 87–98 |
 | 09-Structures-Unions-and-Enums | User-defined data types | 99–108 |
 | 10-Bitwise-Manipulation | Bitwise operators | 109–114 |
