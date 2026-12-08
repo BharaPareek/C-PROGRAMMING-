@@ -28,18 +28,27 @@ static int readLine(char *buffer, size_t capacity) {
     puts("Input line is too long.");
     return 0;
 }
+
 int main(void) {
-    char a[500], b[500];
-    if (!readLine(a, sizeof a) || !readLine(b, sizeof b))
+    char first[500], second[500];
+    if (!readLine(first, sizeof first) || !readLine(second, sizeof second))
         return 1;
-    int i = 0, j = 0;
-    while (a[i] != '\0' && a[i] != '\n')
-        i++;
-    while (b[j] != '\0' && b[j] != '\n' && i < 499)
-        a[i++] = b[j++];
-    a[i] = '\0';
-    printf("Concatenated: %s\n", a);
-    if (b[j] != '\0' && b[j] != '\n')
-        puts("Note: result was truncated to fit the destination buffer.");
+
+    size_t firstLength = 0, secondLength = 0;
+    while (first[firstLength] != '\0')
+        firstLength++;
+    while (second[secondLength] != '\0')
+        secondLength++;
+
+    if (firstLength + secondLength >= sizeof first) {
+        puts("Concatenated string is too long for the destination buffer.");
+        return 1;
+    }
+
+    for (size_t i = 0; i < secondLength; i++)
+        first[firstLength + i] = second[i];
+    first[firstLength + secondLength] = '\0';
+
+    printf("Concatenated: %s\n", first);
     return 0;
 }
