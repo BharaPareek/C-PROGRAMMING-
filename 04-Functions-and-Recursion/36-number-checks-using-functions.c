@@ -1,5 +1,4 @@
 /* Problem 36: Check prime, Armstrong, and perfect numbers using functions. */
-#include <math.h>
 #include <stdio.h>
 
 int isPrime(int n) {
@@ -10,23 +9,34 @@ int isPrime(int n) {
             return 0;
     return 1;
 }
+
+static long long integerPower(int base, int exponent) {
+    long long result = 1;
+    while (exponent-- > 0)
+        result *= base;
+    return result;
+}
+
 int isArmstrong(int n) {
     if (n < 0)
         return 0;
+
     int digits = 0, temp = n;
     do {
         digits++;
         temp /= 10;
-    } while (temp);
+    } while (temp != 0);
+
     temp = n;
     long long sum = 0;
     do {
         int digit = temp % 10;
-        sum += (long long)round(pow(digit, digits));
+        sum += integerPower(digit, digits);
         temp /= 10;
-    } while (temp);
+    } while (temp != 0);
     return sum == n;
 }
+
 int isPerfect(int n) {
     if (n < 2)
         return 0;
@@ -40,6 +50,7 @@ int isPerfect(int n) {
     }
     return sum == n;
 }
+
 int main(void) {
     int n;
     printf("Enter a non-negative integer: ");
@@ -50,4 +61,3 @@ int main(void) {
     printf("Perfect: %s\n", isPerfect(n) ? "Yes" : "No");
     return 0;
 }
-/* Compile: gcc 36-number-checks-using-functions.c -o checks -lm */
