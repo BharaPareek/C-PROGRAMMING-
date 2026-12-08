@@ -1,52 +1,72 @@
+/* Problem 56: Demonstrate bubble, selection, and insertion sort. */
+#include <stdint.h>
 #include <stdio.h>
-void show(int a[], int n) {
+#include <stdlib.h>
+
+static void display(const char *label, const int array[], int n) {
+    printf("%s", label);
     for (int i = 0; i < n; i++)
-        printf("%d ", a[i]);
-    puts("");
+        printf("%d ", array[i]);
+    putchar('\n');
 }
+
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n < 0)
+    if (scanf("%d", &n) != 1 || n < 0 ||
+        (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
-    int o[n ? n : 1], a[n ? n : 1];
-    for (int i = 0; i < n; i++)
-        if (scanf("%d", &o[i]) != 1)
+
+    size_t count = (size_t)(n ? n : 1);
+    int *original = malloc(count * sizeof *original);
+    int *array = malloc(count * sizeof *array);
+    if (original == NULL || array == NULL) {
+        perror("malloc");
+        free(original);
+        free(array);
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d", &original[i]) != 1) {
+            free(original);
+            free(array);
             return 1;
-    for (int i = 0; i < n; i++)
-        a[i] = o[i];
+        }
+    }
+
+    for (int i = 0; i < n; i++) array[i] = original[i];
     for (int i = 0; i < n - 1; i++)
         for (int j = 0; j < n - i - 1; j++)
-            if (a[j] > a[j + 1]) {
-                int t = a[j];
-                a[j] = a[j + 1];
-                a[j + 1] = t;
+            if (array[j] > array[j + 1]) {
+                int temporary = array[j];
+                array[j] = array[j + 1];
+                array[j + 1] = temporary;
             }
-    printf("Bubble: ");
-    show(a, n);
-    for (int i = 0; i < n; i++)
-        a[i] = o[i];
+    display("Bubble: ", array, n);
+
+    for (int i = 0; i < n; i++) array[i] = original[i];
     for (int i = 0; i < n - 1; i++) {
-        int m = i;
+        int minimum = i;
         for (int j = i + 1; j < n; j++)
-            if (a[j] < a[m])
-                m = j;
-        int t = a[i];
-        a[i] = a[m];
-        a[m] = t;
+            if (array[j] < array[minimum]) minimum = j;
+        int temporary = array[i];
+        array[i] = array[minimum];
+        array[minimum] = temporary;
     }
-    printf("Selection: ");
-    show(a, n);
-    for (int i = 0; i < n; i++)
-        a[i] = o[i];
+    display("Selection: ", array, n);
+
+    for (int i = 0; i < n; i++) array[i] = original[i];
     for (int i = 1; i < n; i++) {
-        int key = a[i], j = i - 1;
-        while (j >= 0 && a[j] > key) {
-            a[j + 1] = a[j];
+        int key = array[i], j = i - 1;
+        while (j >= 0 && array[j] > key) {
+            array[j + 1] = array[j];
             j--;
         }
-        a[j + 1] = key;
+        array[j + 1] = key;
     }
-    printf("Insertion: ");
-    show(a, n);
+    display("Insertion: ", array, n);
+
+    free(original);
+    free(array);
     return 0;
 }
