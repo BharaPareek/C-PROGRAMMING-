@@ -48,7 +48,8 @@ int main(void) {
             }
 
             if (isColumnMaximum) {
-                printf("Saddle point %d at row %d, column %d (0-based)\n", rowMinimum, row, column);
+                printf("Saddle point %d at row %d, column %d (0-based)\n",
+                       rowMinimum, row, column);
                 found = 1;
             }
         }
