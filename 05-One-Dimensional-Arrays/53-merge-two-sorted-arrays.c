@@ -6,8 +6,7 @@
 
 int main(void) {
     int n, m;
-    if (scanf("%d%d", &n, &m) != 2 || n < 0 || m < 0 ||
-        n > INT_MAX - m)
+    if (scanf("%d%d", &n, &m) != 2 || n < 0 || m < 0 || n > INT_MAX - m)
         return 1;
 
     size_t total = (size_t)n + (size_t)m;
@@ -27,13 +26,17 @@ int main(void) {
 
     for (int i = 0; i < n; i++) {
         if (scanf("%d", &a[i]) != 1) {
-            free(a); free(b); free(merged);
+            free(a);
+            free(b);
+            free(merged);
             return 1;
         }
     }
     for (int i = 0; i < m; i++) {
         if (scanf("%d", &b[i]) != 1) {
-            free(a); free(b); free(merged);
+            free(a);
+            free(b);
+            free(merged);
             return 1;
         }
     }

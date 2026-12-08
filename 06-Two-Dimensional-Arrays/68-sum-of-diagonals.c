@@ -5,8 +5,7 @@
 
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n <= 0 ||
-        (size_t)n > SIZE_MAX / (size_t)n)
+    if (scanf("%d", &n) != 1 || n <= 0 || (size_t)n > SIZE_MAX / (size_t)n)
         return 1;
 
     size_t cells = (size_t)n * n;
@@ -26,13 +25,14 @@ int main(void) {
                 free(matrix);
                 return 1;
             }
-            if (row == column) mainSum += matrix[index];
-            if (row + column == n - 1) secondarySum += matrix[index];
+            if (row == column)
+                mainSum += matrix[index];
+            if (row + column == n - 1)
+                secondarySum += matrix[index];
         }
     }
 
-    printf("Main diagonal sum=%lld\nSecondary diagonal sum=%lld\n",
-           mainSum, secondarySum);
+    printf("Main diagonal sum=%lld\nSecondary diagonal sum=%lld\n", mainSum, secondarySum);
     if (n % 2) {
         long long center = matrix[(size_t)(n / 2) * n + n / 2];
         printf("Sum of both diagonals without double-counting center=%lld\n",

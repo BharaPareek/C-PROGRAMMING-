@@ -28,7 +28,6 @@ int main(void) {
     if (is_negative && reversed == (unsigned long long)LLONG_MAX + 1ULL)
         printf("Reversed number: %lld\n", LLONG_MIN);
     else
-        printf("Reversed number: %lld\n",
-               is_negative ? -(long long)reversed : (long long)reversed);
+        printf("Reversed number: %lld\n", is_negative ? -(long long)reversed : (long long)reversed);
     return 0;
 }

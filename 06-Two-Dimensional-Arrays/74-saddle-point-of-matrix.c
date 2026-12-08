@@ -5,8 +5,7 @@
 
 int main(void) {
     int rows, columns, found = 0;
-    if (scanf("%d%d", &rows, &columns) != 2 ||
-        rows <= 0 || columns <= 0 ||
+    if (scanf("%d%d", &rows, &columns) != 2 || rows <= 0 || columns <= 0 ||
         (size_t)rows > SIZE_MAX / (size_t)columns)
         return 1;
 
@@ -39,8 +38,8 @@ int main(void) {
                 isColumnMaximum = 0;
 
         if (isColumnMaximum) {
-            printf("Saddle point %d at row %d, column %d (0-based)\n",
-                   candidate, row, minimumColumn);
+            printf(
+                "Saddle point %d at row %d, column %d (0-based)\n", candidate, row, minimumColumn);
             found = 1;
         }
     }

@@ -5,8 +5,7 @@
 
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n < 2 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n < 2 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     int *array = malloc((size_t)n * sizeof *array);
@@ -31,8 +30,7 @@ int main(void) {
             secondLargest = largest;
             hasSecondLargest = 1;
             largest = value;
-        } else if (value < largest &&
-                   (!hasSecondLargest || value > secondLargest)) {
+        } else if (value < largest && (!hasSecondLargest || value > secondLargest)) {
             secondLargest = value;
             hasSecondLargest = 1;
         }
@@ -41,8 +39,7 @@ int main(void) {
             secondSmallest = smallest;
             hasSecondSmallest = 1;
             smallest = value;
-        } else if (value > smallest &&
-                   (!hasSecondSmallest || value < secondSmallest)) {
+        } else if (value > smallest && (!hasSecondSmallest || value < secondSmallest)) {
             secondSmallest = value;
             hasSecondSmallest = 1;
         }

@@ -13,8 +13,7 @@ static void reverse(int array[], int left, int right) {
 
 int main(void) {
     int n, k, direction;
-    if (scanf("%d", &n) != 1 || n < 0 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n < 0 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     int *array = malloc((size_t)(n ? n : 1) * sizeof *array);
@@ -29,8 +28,7 @@ int main(void) {
             return 1;
         }
     }
-    if (scanf("%d%d", &k, &direction) != 2 || k < 0 ||
-        (direction != 0 && direction != 1)) {
+    if (scanf("%d%d", &k, &direction) != 2 || k < 0 || (direction != 0 && direction != 1)) {
         free(array);
         return 1;
     }

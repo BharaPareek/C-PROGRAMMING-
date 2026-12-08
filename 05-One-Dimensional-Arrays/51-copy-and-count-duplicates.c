@@ -5,8 +5,7 @@
 
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n < 0 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n < 0 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     size_t count = (size_t)(n ? n : 1);
@@ -14,13 +13,15 @@ int main(void) {
     int *copy = malloc(count * sizeof *copy);
     if (array == NULL || copy == NULL) {
         perror("malloc");
-        free(array); free(copy);
+        free(array);
+        free(copy);
         return 1;
     }
 
     for (int i = 0; i < n; i++) {
         if (scanf("%d", &array[i]) != 1) {
-            free(array); free(copy);
+            free(array);
+            free(copy);
             return 1;
         }
         copy[i] = array[i];

@@ -33,8 +33,7 @@ int main(void) {
 
     errno = 0;
     parsed = strtoul(decimalInput, &end, 10);
-    if (errno == ERANGE || end == decimalInput || *end != '\0' ||
-        parsed > UINT_MAX) {
+    if (errno == ERANGE || end == decimalInput || *end != '\0' || parsed > UINT_MAX) {
         puts("Invalid or out-of-range decimal integer.");
         return 1;
     }

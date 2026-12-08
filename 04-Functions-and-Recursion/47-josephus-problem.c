@@ -5,8 +5,8 @@
 int main(void) {
     unsigned long long people, step;
     printf("Enter number of people and elimination step: ");
-    if (scanf("%llu%llu", &people, &step) != 2 ||
-        people == 0 || step == 0 || people > 10000000ULL) {
+    if (scanf("%llu%llu", &people, &step) != 2 || people == 0 || step == 0 ||
+        people > 10000000ULL) {
         puts("Enter positive values; the number of people must not exceed 10000000.");
         return 1;
     }

@@ -5,8 +5,7 @@
 
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n <= 0 ||
-        (size_t)n > SIZE_MAX / (size_t)n)
+    if (scanf("%d", &n) != 1 || n <= 0 || (size_t)n > SIZE_MAX / (size_t)n)
         return 1;
 
     size_t cells = (size_t)n * n;

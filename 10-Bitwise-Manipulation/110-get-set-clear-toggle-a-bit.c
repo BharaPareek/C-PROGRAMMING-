@@ -21,19 +21,23 @@ int main(void) {
     int position, operation;
     const int bitCount = (int)(sizeof(unsigned int) * CHAR_BIT);
 
-    if (!readUnsignedInt(&value) ||
-        scanf("%d%d", &position, &operation) != 2 ||
-        position < 0 || position >= bitCount) {
-        printf("Enter a non-negative value and a bit position from 0 to %d.\n",
-               bitCount - 1);
+    if (!readUnsignedInt(&value) || scanf("%d%d", &position, &operation) != 2 || position < 0 ||
+        position >= bitCount) {
+        printf("Enter a non-negative value and a bit position from 0 to %d.\n", bitCount - 1);
         return 1;
     }
 
     unsigned int mask = 1u << position;
     switch (operation) {
-    case 1: value |= mask; break;
-    case 2: value &= ~mask; break;
-    case 3: value ^= mask; break;
+    case 1:
+        value |= mask;
+        break;
+    case 2:
+        value &= ~mask;
+        break;
+    case 3:
+        value ^= mask;
+        break;
     default:
         puts("Operation: 1=set, 2=clear, 3=toggle.");
         return 1;

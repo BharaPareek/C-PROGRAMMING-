@@ -17,8 +17,6 @@ int main(void) {
     }
 
     unsigned int value = (unsigned int)parsed;
-    puts(value != 0 && (value & (value - 1)) == 0
-             ? "Power of two"
-             : "Not a power of two");
+    puts(value != 0 && (value & (value - 1)) == 0 ? "Power of two" : "Not a power of two");
     return 0;
 }

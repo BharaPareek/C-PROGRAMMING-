@@ -5,8 +5,7 @@
 
 int main(void) {
     int rows, columns;
-    if (scanf("%d%d", &rows, &columns) != 2 ||
-        rows <= 0 || columns <= 0 ||
+    if (scanf("%d%d", &rows, &columns) != 2 || rows <= 0 || columns <= 0 ||
         (size_t)rows > SIZE_MAX / (size_t)columns)
         return 1;
 
@@ -25,11 +24,15 @@ int main(void) {
 
     for (size_t i = 0; i < cells; i++)
         if (scanf("%d", &a[i]) != 1) {
-            free(a); free(b); return 1;
+            free(a);
+            free(b);
+            return 1;
         }
     for (size_t i = 0; i < cells; i++)
         if (scanf("%d", &b[i]) != 1) {
-            free(a); free(b); return 1;
+            free(a);
+            free(b);
+            return 1;
         }
 
     puts("Sum:");

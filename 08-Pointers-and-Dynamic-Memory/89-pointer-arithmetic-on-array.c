@@ -5,8 +5,7 @@
 
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n < 0 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n < 0 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     int *array = malloc((size_t)(n ? n : 1) * sizeof *array);
@@ -28,7 +27,8 @@ int main(void) {
     putchar('\n');
     if (n > 0)
         printf("First element address=%p; next element address=%p\n",
-               (void *)pointer, (void *)(pointer + 1));
+               (void *)pointer,
+               (void *)(pointer + 1));
 
     free(array);
     return 0;

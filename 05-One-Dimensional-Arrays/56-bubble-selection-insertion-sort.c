@@ -12,8 +12,7 @@ static void display(const char *label, const int array[], int n) {
 
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n < 0 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n < 0 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     size_t count = (size_t)(n ? n : 1);
@@ -34,7 +33,8 @@ int main(void) {
         }
     }
 
-    for (int i = 0; i < n; i++) array[i] = original[i];
+    for (int i = 0; i < n; i++)
+        array[i] = original[i];
     for (int i = 0; i < n - 1; i++)
         for (int j = 0; j < n - i - 1; j++)
             if (array[j] > array[j + 1]) {
@@ -44,18 +44,21 @@ int main(void) {
             }
     display("Bubble: ", array, n);
 
-    for (int i = 0; i < n; i++) array[i] = original[i];
+    for (int i = 0; i < n; i++)
+        array[i] = original[i];
     for (int i = 0; i < n - 1; i++) {
         int minimum = i;
         for (int j = i + 1; j < n; j++)
-            if (array[j] < array[minimum]) minimum = j;
+            if (array[j] < array[minimum])
+                minimum = j;
         int temporary = array[i];
         array[i] = array[minimum];
         array[minimum] = temporary;
     }
     display("Selection: ", array, n);
 
-    for (int i = 0; i < n; i++) array[i] = original[i];
+    for (int i = 0; i < n; i++)
+        array[i] = original[i];
     for (int i = 1; i < n; i++) {
         int key = array[i], j = i - 1;
         while (j >= 0 && array[j] > key) {

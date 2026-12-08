@@ -3,8 +3,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int integerPower(unsigned int base, int exponent,
-                 unsigned long long limit, unsigned long long *result) {
+int integerPower(unsigned int base,
+                 int exponent,
+                 unsigned long long limit,
+                 unsigned long long *result) {
     unsigned long long value = 1;
     for (int i = 0; i < exponent; i++) {
         if (base != 0 && value > limit / base)
@@ -42,8 +44,7 @@ int main(void) {
     do {
         unsigned int digit = (unsigned int)(temp % 10ULL);
         unsigned long long term;
-        if (!integerPower(digit, digits, number, &term) ||
-            term > number - sum) {
+        if (!integerPower(digit, digits, number, &term) || term > number - sum) {
             puts("Not an Armstrong number");
             return 0;
         }

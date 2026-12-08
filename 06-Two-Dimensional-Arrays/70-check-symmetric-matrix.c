@@ -5,8 +5,7 @@
 
 int main(void) {
     int n, symmetric = 1;
-    if (scanf("%d", &n) != 1 || n <= 0 ||
-        (size_t)n > SIZE_MAX / (size_t)n)
+    if (scanf("%d", &n) != 1 || n <= 0 || (size_t)n > SIZE_MAX / (size_t)n)
         return 1;
 
     size_t cells = (size_t)n * n;
@@ -26,8 +25,7 @@ int main(void) {
 
     for (int row = 0; row < n; row++)
         for (int column = row + 1; column < n; column++)
-            if (matrix[(size_t)row * n + column] !=
-                matrix[(size_t)column * n + row])
+            if (matrix[(size_t)row * n + column] != matrix[(size_t)column * n + row])
                 symmetric = 0;
 
     puts(symmetric ? "Symmetric matrix" : "Not symmetric");

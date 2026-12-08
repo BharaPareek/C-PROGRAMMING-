@@ -10,8 +10,7 @@ int main(void) {
     puts("Hollow square:");
     for (int row = 0; row < n; row++) {
         for (int column = 0; column < n; column++)
-            putchar((row == 0 || row == n - 1 ||
-                     column == 0 || column == n - 1) ? '*' : ' ');
+            putchar((row == 0 || row == n - 1 || column == 0 || column == n - 1) ? '*' : ' ');
         putchar('\n');
     }
 

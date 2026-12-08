@@ -17,8 +17,7 @@ int main(void) {
     double base;
     int exponent;
     printf("Enter base and integer exponent: ");
-    if (scanf("%lf %d", &base, &exponent) != 2 ||
-        (base == 0.0 && exponent < 0)) {
+    if (scanf("%lf %d", &base, &exponent) != 2 || (base == 0.0 && exponent < 0)) {
         puts("Invalid input.");
         return 1;
     }

@@ -41,7 +41,6 @@ int main(void) {
     if (characters > 0 && lastCharacter != '\n')
         lines++;
 
-    printf("Characters=%llu\nWords=%llu\nLines=%llu\n",
-           characters, words, lines);
+    printf("Characters=%llu\nWords=%llu\nLines=%llu\n", characters, words, lines);
     return 0;
 }

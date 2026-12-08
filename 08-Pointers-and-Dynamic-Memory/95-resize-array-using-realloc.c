@@ -5,8 +5,7 @@
 
 int main(void) {
     int n, m;
-    if (scanf("%d", &n) != 1 || n <= 0 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n <= 0 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     int *array = malloc((size_t)n * sizeof *array);
@@ -22,8 +21,7 @@ int main(void) {
         }
     }
 
-    if (scanf("%d", &m) != 1 || m <= 0 ||
-        (size_t)m > SIZE_MAX / sizeof(int)) {
+    if (scanf("%d", &m) != 1 || m <= 0 || (size_t)m > SIZE_MAX / sizeof(int)) {
         free(array);
         return 1;
     }

@@ -5,8 +5,7 @@
 
 int main(void) {
     int n, target;
-    if (scanf("%d", &n) != 1 || n < 0 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n < 0 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     int *array = malloc((size_t)(n ? n : 1) * sizeof *array);
@@ -46,8 +45,7 @@ int main(void) {
             right = middle - 1;
     }
 
-    printf("Linear index=%d\nBinary index=%d (array must be sorted)\n",
-           linear, binary);
+    printf("Linear index=%d\nBinary index=%d (array must be sorted)\n", linear, binary);
     free(array);
     return 0;
 }

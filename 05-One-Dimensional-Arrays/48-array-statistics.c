@@ -5,8 +5,7 @@
 
 int main(void) {
     int n;
-    if (scanf("%d", &n) != 1 || n <= 0 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n <= 0 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     int *array = malloc((size_t)n * sizeof *array);
@@ -26,12 +25,13 @@ int main(void) {
 
     int minimum = array[0], maximum = array[0];
     for (int i = 1; i < n; i++) {
-        if (array[i] < minimum) minimum = array[i];
-        if (array[i] > maximum) maximum = array[i];
+        if (array[i] < minimum)
+            minimum = array[i];
+        if (array[i] > maximum)
+            maximum = array[i];
     }
 
-    printf("Sum=%lld Average=%.2f Min=%d Max=%d\n",
-           sum, (double)sum / n, minimum, maximum);
+    printf("Sum=%lld Average=%.2f Min=%d Max=%d\n", sum, (double)sum / n, minimum, maximum);
     free(array);
     return 0;
 }

@@ -15,10 +15,7 @@ int reverseHelper(unsigned long long number,
     if (reversed > (limit - digit) / 10ULL)
         return 0;
 
-    return reverseHelper(number / 10ULL,
-                         reversed * 10ULL + digit,
-                         limit,
-                         result);
+    return reverseHelper(number / 10ULL, reversed * 10ULL + digit, limit, result);
 }
 
 int main(void) {
@@ -30,8 +27,7 @@ int main(void) {
         return 1;
     }
 
-    if (!reverseHelper((unsigned long long)number, 0,
-                       (unsigned long long)LLONG_MAX, &reversed)) {
+    if (!reverseHelper((unsigned long long)number, 0, (unsigned long long)LLONG_MAX, &reversed)) {
         puts("Reversed value is outside the supported range.");
         return 1;
     }

@@ -5,8 +5,7 @@
 
 int main(void) {
     int n, target, found = 0;
-    if (scanf("%d", &n) != 1 || n < 0 ||
-        (size_t)n > SIZE_MAX / sizeof(int))
+    if (scanf("%d", &n) != 1 || n < 0 || (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
 
     int *array = malloc((size_t)(n ? n : 1) * sizeof *array);
@@ -28,8 +27,7 @@ int main(void) {
     for (int i = 0; i < n; i++)
         for (int j = i + 1; j < n; j++)
             if ((long long)array[i] + array[j] == target) {
-                printf("%d + %d (indices %d,%d)\n",
-                       array[i], array[j], i, j);
+                printf("%d + %d (indices %d,%d)\n", array[i], array[j], i, j);
                 found = 1;
             }
     if (!found)
