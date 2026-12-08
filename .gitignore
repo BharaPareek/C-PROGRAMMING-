@@ -1,0 +1,19 @@
+# Compiled C programs
+*.o
+*.obj
+*.exe
+*.out
+a.out
+
+# Common build and temporary directories
+build/
+bin/
+dist/
+tmp/
+*.tmp
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
