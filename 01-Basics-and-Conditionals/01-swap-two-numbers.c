@@ -14,7 +14,7 @@ int main(void) {
     b = temp;
     printf("Using temporary variable: a = %d, b = %d\n", a, b);
 
-    /* Read the original values again for the arithmetic method. */
+    /* Recover the original input order before demonstrating the second method. */
     int originalA = b;
     int originalB = a;
     long long sum = (long long)originalA + originalB;
