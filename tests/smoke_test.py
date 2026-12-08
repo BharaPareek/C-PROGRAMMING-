@@ -184,7 +184,7 @@ CASES = [
     (
         "01-Basics-and-Conditionals/06-quadratic-roots.c",
         "1 -3 2\\n",
-        "Roots: 1.000000 and 2.000000",
+        "Roots: 2.000000 and 1.000000",
         0,
     ),
     (
