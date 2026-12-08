@@ -14,11 +14,13 @@ permissions:
 
 jobs:
   clang-format:
-    name: Check C formatting
+    name: Check changed C files
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install clang-format
         run: |
@@ -27,7 +29,19 @@ jobs:
 
       - name: Verify formatting
         shell: bash
+        env:
+          BASE_REF: \${{ github.base_ref }}
+          EVENT_NAME: \${{ github.event_name }}
         run: |
           set -euo pipefail
-          find . -type f -name '*.c' -print0 |
-            xargs -0 -r clang-format --dry-run --Werror
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            git fetch origin "$BASE_REF"
+            mapfile -d '' files < <(git diff --name-only -z "origin/$BASE_REF...HEAD" -- '*.c')
+          else
+            mapfile -d '' files < <(git ls-files -z '*.c')
+          fi
+          if (( \${#files[@]} == 0 )); then
+            echo "No C files to format-check."
+            exit 0
+          fi
+          printf '%s\0' "\${files[@]}" | xargs -0 -r clang-format --dry-run --Werror
