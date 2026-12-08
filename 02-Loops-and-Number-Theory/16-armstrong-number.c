@@ -5,9 +5,13 @@ int main(void) {
     long long n, temp, sum = 0;
     int digits = 0;
     printf("Enter a non-negative integer: ");
-    if (scanf("%lld", &n) != 1 || n < 0) return 1;
+    if (scanf("%lld", &n) != 1 || n < 0)
+        return 1;
     temp = n;
-    do { digits++; temp /= 10; } while (temp != 0);
+    do {
+        digits++;
+        temp /= 10;
+    } while (temp != 0);
     temp = n;
     do {
         int digit = (int)(temp % 10);

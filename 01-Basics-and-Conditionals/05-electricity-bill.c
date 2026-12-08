@@ -6,11 +6,21 @@
 int main(void) {
     double units, bill = 0.0;
     printf("Enter electricity units consumed: ");
-    if (scanf("%lf", &units) != 1 || units < 0) return 1;
+    if (scanf("%lf", &units) != 1 || units < 0)
+        return 1;
 
-    if (units > 500) { bill += (units - 500) * 6.00; units = 500; }
-    if (units > 200) { bill += (units - 200) * 4.00; units = 200; }
-    if (units > 100) { bill += (units - 100) * 2.50; units = 100; }
+    if (units > 500) {
+        bill += (units - 500) * 6.00;
+        units = 500;
+    }
+    if (units > 200) {
+        bill += (units - 200) * 4.00;
+        units = 200;
+    }
+    if (units > 100) {
+        bill += (units - 100) * 2.50;
+        units = 100;
+    }
     bill += units * 1.50;
 
     printf("Energy charge: %.2f\n", bill);

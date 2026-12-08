@@ -10,8 +10,12 @@ int main(void) {
     for (int value = 2; value <= n; value++) {
         int prime = 1;
         for (int d = 2; d <= value / d; d++)
-            if (value % d == 0) { prime = 0; break; }
-        if (prime) printf("%d ", value);
+            if (value % d == 0) {
+                prime = 0;
+                break;
+            }
+        if (prime)
+            printf("%d ", value);
     }
     putchar('\n');
     return 0;

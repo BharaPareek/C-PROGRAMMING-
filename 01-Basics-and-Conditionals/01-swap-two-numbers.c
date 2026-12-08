@@ -4,9 +4,12 @@
 int main(void) {
     int a, b, temp;
     printf("Enter two integers: ");
-    if (scanf("%d %d", &a, &b) != 2) return 1;
+    if (scanf("%d %d", &a, &b) != 2)
+        return 1;
 
-    temp = a; a = b; b = temp;
+    temp = a;
+    a = b;
+    b = temp;
     printf("Using temporary variable: a = %d, b = %d\n", a, b);
 
     /* Arithmetic method; use wider types if values may approach INT limits. */

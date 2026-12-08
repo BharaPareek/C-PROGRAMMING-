@@ -10,17 +10,15 @@ int main(void) {
         return 1;
     }
 
-    d = b*b - 4*a*c;
+    d = b * b - 4 * a * c;
     if (d > 0) {
-        printf("Roots: %.6f and %.6f\n",
-               (-b + sqrt(d))/(2*a), (-b - sqrt(d))/(2*a));
+        printf("Roots: %.6f and %.6f\n", (-b + sqrt(d)) / (2 * a), (-b - sqrt(d)) / (2 * a));
     } else if (d == 0) {
-        printf("Repeated root: %.6f\n", -b/(2*a));
+        printf("Repeated root: %.6f\n", -b / (2 * a));
     } else {
-        double real = -b/(2*a);
-        double imag = sqrt(-d)/(2*fabs(a));
-        printf("Complex roots: %.6f + %.6fi and %.6f - %.6fi\n",
-               real, imag, real, imag);
+        double real = -b / (2 * a);
+        double imag = sqrt(-d) / (2 * fabs(a));
+        printf("Complex roots: %.6f + %.6fi and %.6f - %.6fi\n", real, imag, real, imag);
     }
     return 0;
 }
