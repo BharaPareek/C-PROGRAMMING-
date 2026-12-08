@@ -5,11 +5,12 @@
 int main(void) {
     char ch;
     printf("Enter one character: ");
-    if (scanf(" %c", &ch) != 1) return 1;
+    if (scanf(" %c", &ch) != 1)
+        return 1;
 
     if (isalpha((unsigned char)ch)) {
         char lower = (char)tolower((unsigned char)ch);
-        if (lower=='a' || lower=='e' || lower=='i' || lower=='o' || lower=='u')
+        if (lower == 'a' || lower == 'e' || lower == 'i' || lower == 'o' || lower == 'u')
             puts("Vowel");
         else
             puts("Consonant");

@@ -5,9 +5,9 @@
 int main(void) {
     int days;
     printf("Enter number of days: ");
-    if (scanf("%d", &days) != 1 || days < 0) return 1;
+    if (scanf("%d", &days) != 1 || days < 0)
+        return 1;
 
-    printf("%d year(s), %d week(s), %d day(s)\n",
-           days/365, (days%365)/7, (days%365)%7);
+    printf("%d year(s), %d week(s), %d day(s)\n", days / 365, (days % 365) / 7, (days % 365) % 7);
     return 0;
 }

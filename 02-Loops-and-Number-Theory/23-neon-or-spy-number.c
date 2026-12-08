@@ -6,7 +6,8 @@ int main(void) {
     long long square, squareDigitSum = 0, digitProduct = 1;
 
     printf("Enter a non-negative integer: ");
-    if (scanf("%d", &n) != 1 || n < 0) return 1;
+    if (scanf("%d", &n) != 1 || n < 0)
+        return 1;
 
     temp = n;
     do {

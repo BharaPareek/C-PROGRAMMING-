@@ -9,7 +9,8 @@ int main(void) {
         puts("Input must be between 0 and 20.");
         return 1;
     }
-    for (int i = 2; i <= n; i++) fact *= (unsigned long long)i;
+    for (int i = 2; i <= n; i++)
+        fact *= (unsigned long long)i;
     printf("%d! = %llu\n", n, fact);
     return 0;
 }
