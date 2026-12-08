@@ -1,5 +1,9 @@
 # C Programming: Concepts & Problem Solving
 
+![C](https://img.shields.io/badge/language-C-blue.svg)
+![Programs](https://img.shields.io/badge/programs-120-informational.svg)
+[![C Program Build](https://github.com/BharaPareek/C-PROGRAMMING-/actions/workflows/c-build.yml/badge.svg)](https://github.com/BharaPareek/C-PROGRAMMING-/actions/workflows/c-build.yml)
+
 A structured collection of **120 standalone C programs** covering fundamentals, control flow, number theory, patterns, functions, recursion, arrays, strings, pointers, dynamic memory, user-defined data types, bitwise operations, and file handling.
 
 The goal of this repository is to document a progressive C learning journey through readable examples and practical problem-solving exercises.
@@ -249,6 +253,18 @@ gcc -std=c11 filename.c -o program -lm
 - **Independent examples:** each source file has its own `main()` and is intended to be compiled separately.
 
 The repository includes a [`.clang-format`](./.clang-format) configuration for consistent formatting.
+
+## Automated build and regression checks
+
+GitHub Actions compiles every standalone C source file on pushes and pull requests using GCC in C11 mode with `-Wall -Wextra -Wpedantic`. The workflow also runs a small regression suite covering important numeric, conversion, and bitwise edge cases.
+
+Run the regression suite locally from the repository root:
+
+```bash
+python3 tests/smoke_test.py
+```
+
+See the [workflow file](./.github/workflows/c-build.yml) and [regression tests](./tests/smoke_test.py) for the exact checks.
 
 ## Learning path
 
