@@ -1,15 +1,16 @@
-/* Problem 16: Check an Armstrong number for any supported digit count. */
+/* Problem 16: Check an Armstrong number using exact integer arithmetic. */
 #include <stdio.h>
 
-unsigned long long integerPower(unsigned int base, int exponent,
-                                unsigned long long limit) {
-    unsigned long long result = 1;
+int integerPower(unsigned int base, int exponent,
+                 unsigned long long limit, unsigned long long *result) {
+    unsigned long long value = 1;
     for (int i = 0; i < exponent; i++) {
-        if (base != 0 && result > limit / base)
-            return limit + 1ULL;
-        result *= base;
+        if (base != 0 && value > limit / base)
+            return 0;
+        value *= base;
     }
-    return result;
+    *result = value;
+    return 1;
 }
 
 int main(void) {
@@ -29,8 +30,8 @@ int main(void) {
     temp = number;
     do {
         unsigned int digit = (unsigned int)(temp % 10ULL);
-        unsigned long long term = integerPower(digit, digits, number);
-        if (term > number - sum) {
+        unsigned long long term;
+        if (!integerPower(digit, digits, number, &term) || term > number - sum) {
             puts("Not an Armstrong number");
             return 0;
         }
