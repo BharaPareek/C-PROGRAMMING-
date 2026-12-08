@@ -256,7 +256,7 @@ The repository includes a [`.clang-format`](./.clang-format) configuration for c
 
 ## Automated build, format, and regression checks
 
-GitHub Actions compiles all 120 standalone C source files on pushes and pull requests using GCC in C11 mode with `-Wall -Wextra -Wpedantic`. A separate formatting workflow checks the configured Clang Format style on pull requests. The regression suite runs selected programs with representative inputs and checks expected output; it is not an exhaustive test of every possible input.
+GitHub Actions compiles all 120 standalone C source files on pushes and pull requests using GCC in C11 mode with `-Wall -Wextra -Wpedantic`. A separate formatting workflow checks the configured Clang Format style on pull requests. The regression suite currently contains 20 representative cases covering numeric logic, input validation, arrays, matrix operations, pointers, and structures. It is not an exhaustive test of every possible input.
 
 Run the regression suite locally from the repository root:
 
@@ -288,7 +288,7 @@ A suggested progression is:
 - Some algorithms intentionally demonstrate a particular technique even when a more efficient alternative exists.
 - Binary search requires sorted input.
 - Matrix operations require compatible dimensions.
-- File-handling examples may create or read files in the program's current working directory.
+- File-handling examples use files in the program's current working directory: program 115 creates or overwrites `sample.txt`, 116 appends to `sample.txt`, 117 reads `sample.txt`, and 118 expects an existing `source.txt` and writes the copy to `copy.txt`. Run these examples in a test folder if you want to keep personal files untouched.
 - Output and supported numeric ranges depend on the input constraints documented in each program.
 
 ## Contributing
