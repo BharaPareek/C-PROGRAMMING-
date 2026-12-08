@@ -1,21 +1,29 @@
-/* Problem 39: Calculate x raised to integer power y recursively. */
+/* Problem 39: Calculate x raised to an integer power recursively. */
 #include <stdio.h>
-double power(double x, int y) {
-    if (y == 0)
+
+double power(double base, long long exponent) {
+    if (exponent == 0)
         return 1.0;
-    if (y < 0)
-        return 1.0 / power(x, -y);
-    double half = power(x, y / 2);
-    if (y % 2 == 0)
+    if (exponent < 0)
+        return 1.0 / power(base, -exponent);
+
+    double half = power(base, exponent / 2);
+    if (exponent % 2 == 0)
         return half * half;
-    return x * half * half;
+    return base * half * half;
 }
+
 int main(void) {
-    double x;
-    int y;
+    double base;
+    int exponent;
     printf("Enter base and integer exponent: ");
-    if (scanf("%lf %d", &x, &y) != 2 || (x == 0.0 && y < 0))
+    if (scanf("%lf %d", &base, &exponent) != 2 ||
+        (base == 0.0 && exponent < 0)) {
+        puts("Invalid input.");
         return 1;
-    printf("Result = %.10g\n", power(x, y));
+    }
+
+    /* Widen before negation inside power(), so INT_MIN is handled safely. */
+    printf("Result = %.10g\n", power(base, (long long)exponent));
     return 0;
 }
