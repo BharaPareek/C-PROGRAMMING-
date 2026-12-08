@@ -67,6 +67,85 @@ CASES = [
         "Updated value = 8",
         0,
     ),
+    (
+        "05-One-Dimensional-Arrays/48-array-statistics.c",
+        "4\\n1 2 3 4\\n",
+        "Sum=10 Average=2.50 Min=1 Max=4",
+        0,
+    ),
+    (
+        "05-One-Dimensional-Arrays/54-rotate-array-by-k.c",
+        "5\\n1 2 3 4 5\\n2 0\\n",
+        "3 4 5 1 2",
+        0,
+    ),
+    (
+        "05-One-Dimensional-Arrays/56-bubble-selection-insertion-sort.c",
+        "5\\n4 1 3 2 5\\n",
+        "Bubble: 1 2 3 4 5",
+        0,
+    ),
+    (
+        "06-Two-Dimensional-Arrays/63-matrix-input-and-display.c",
+        "2 2\\n1 2 3 4\\n",
+        "1 2 \\n3 4",
+        0,
+    ),
+    (
+        "06-Two-Dimensional-Arrays/66-matrix-multiplication.c",
+        "2 2 2 2\\n1 2 3 4\\n5 6 7 8\\n",
+        "19 22 \\n43 50",
+        0,
+    ),
+    (
+        "06-Two-Dimensional-Arrays/72-rotate-matrix-90-degrees.c",
+        "2\\n1 2 3 4\\n",
+        "3 1 \\n4 2",
+        0,
+    ),
+    (
+        "06-Two-Dimensional-Arrays/73-spiral-matrix-traversal.c",
+        "3 3\\n1 2 3 4 5 6 7 8 9\\n",
+        "1 2 3 6 9 8 7 4 5",
+        0,
+    ),
+    (
+        "06-Two-Dimensional-Arrays/74-saddle-point-of-matrix.c",
+        "2 2\\n1 2 3 4\\n",
+        "Saddle point 3 at row 1, column 0",
+        0,
+    ),
+    (
+        "08-Pointers-and-Dynamic-Memory/89-pointer-arithmetic-on-array.c",
+        "3\\n10 20 30\\n",
+        "10 20 30",
+        0,
+    ),
+    (
+        "09-Structures-Unions-Enums/104-sort-structures-by-marks.c",
+        "2\\n1 Alice 80\\n2 Bob 90\\n",
+        "2 Bob",
+        0,
+    ),
+    (
+        "10-Bitwise-Manipulation/110-get-set-clear-toggle-a-bit.c",
+        "-1 3 1\\n",
+        "",
+        1,
+    ),
+    (
+        "10-Bitwise-Manipulation/111-count-set-bits.c",
+        "-1\\n",
+        "",
+        1,
+    ),
+    (
+        "10-Bitwise-Manipulation/112-check-power-of-two-bitwise.c",
+        "-2\\n",
+        "",
+        1,
+    ),
+
 ]
 
 
