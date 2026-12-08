@@ -14,7 +14,7 @@ int main(void) {
 
     long double discriminant = (long double)b * b - 4.0L * a * c;
     long double scale = fabsl((long double)b * b) + fabsl(4.0L * a * c);
-    long double tolerance = 16.0L * LDBL_EPSILON * (scale > 1.0L ? scale : 1.0L);
+    long double tolerance = 16.0L * DBL_EPSILON * (scale > 1.0L ? scale : 1.0L);
 
     if (fabsl(discriminant) <= tolerance) {
         printf("Repeated root: %.6f\n", -b / (2.0 * a));
