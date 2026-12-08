@@ -1,24 +1,40 @@
+/* Problem 52: Print elements that occur exactly once in the array. */
+#include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
+
 int main(void) {
-    int n;
-    if (scanf("%d", &n) != 1 || n < 0)
+    int n, found = 0;
+    if (scanf("%d", &n) != 1 || n < 0 ||
+        (size_t)n > SIZE_MAX / sizeof(int))
         return 1;
-    int a[n ? n : 1], found = 0;
-    for (int i = 0; i < n; i++)
-        if (scanf("%d", &a[i]) != 1)
-            return 1;
+
+    int *array = malloc((size_t)(n ? n : 1) * sizeof *array);
+    if (array == NULL) {
+        perror("malloc");
+        return 1;
+    }
     for (int i = 0; i < n; i++) {
-        int c = 0;
+        if (scanf("%d", &array[i]) != 1) {
+            free(array);
+            return 1;
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        int occurrences = 0;
         for (int j = 0; j < n; j++)
-            if (a[i] == a[j])
-                c++;
-        if (c == 1) {
-            printf("%d ", a[i]);
+            if (array[i] == array[j])
+                occurrences++;
+        if (occurrences == 1) {
+            printf("%d ", array[i]);
             found = 1;
         }
     }
     if (!found)
         printf("No unique elements");
-    puts("");
+    putchar('\n');
+
+    free(array);
     return 0;
 }
