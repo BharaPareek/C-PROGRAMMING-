@@ -48,8 +48,7 @@ int main(void) {
 
     long double angleSum = (long double)x + y + z;
     int validAngles = x > 0.0 && y > 0.0 && z > 0.0;
-    validAngles = validAngles &&
-                  fabsl(angleSum - 180.0L) <= 1e-9L * fmaxl(180.0L, fabsl(angleSum));
+    validAngles = validAngles && fabsl(angleSum - 180.0L) <= 1e-9L * fmaxl(180.0L, fabsl(angleSum));
 
     if (validAngles) {
         puts("Valid triangle by angles.");
