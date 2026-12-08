@@ -1,25 +1,27 @@
 /* Problem 33: Print a butterfly star pattern. */
 #include <stdio.h>
+
 int main(void) {
     int n;
-    printf("Enter half-height: ");
-    if (scanf("%d", &n) != 1 || n < 1)
+    printf("Enter half-height (1-1000): ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 1000)
         return 1;
-    for (int i = 1; i <= n; i++) {
-        for (int j = 1; j <= i; j++)
+
+    for (int row = 1; row <= n; row++) {
+        for (int stars = 1; stars <= row; stars++)
             putchar('*');
-        for (int s = 0; s < 2 * (n - i); s++)
+        for (int spaces = 0; spaces < 2 * (n - row); spaces++)
             putchar(' ');
-        for (int j = 1; j <= i; j++)
+        for (int stars = 1; stars <= row; stars++)
             putchar('*');
         putchar('\n');
     }
-    for (int i = n; i >= 1; i--) {
-        for (int j = 1; j <= i; j++)
+    for (int row = n; row >= 1; row--) {
+        for (int stars = 1; stars <= row; stars++)
             putchar('*');
-        for (int s = 0; s < 2 * (n - i); s++)
+        for (int spaces = 0; spaces < 2 * (n - row); spaces++)
             putchar(' ');
-        for (int j = 1; j <= i; j++)
+        for (int stars = 1; stars <= row; stars++)
             putchar('*');
         putchar('\n');
     }
