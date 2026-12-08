@@ -18,9 +18,13 @@ int main(void) {
             putchar(' ');
 
         if (i + 1 < terms) {
-            unsigned long long next = previous + current;
-            previous = current;
-            current = next;
+            if (i + 2 == terms) {
+                previous = current;
+            } else {
+                unsigned long long next = previous + current;
+                previous = current;
+                current = next;
+            }
         }
     }
     putchar('\n');
