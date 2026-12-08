@@ -1,24 +1,26 @@
 /* Problem 29: Print hollow square and hollow pyramid patterns. */
 #include <stdio.h>
+
 int main(void) {
     int n;
-    printf("Enter size (at least 2): ");
-    if (scanf("%d", &n) != 1 || n < 2)
+    printf("Enter size (2-1000): ");
+    if (scanf("%d", &n) != 1 || n < 2 || n > 1000)
         return 1;
 
     puts("Hollow square:");
-    for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++)
-            putchar((i == 0 || i == n - 1 || j == 0 || j == n - 1) ? '*' : ' ');
+    for (int row = 0; row < n; row++) {
+        for (int column = 0; column < n; column++)
+            putchar((row == 0 || row == n - 1 ||
+                     column == 0 || column == n - 1) ? '*' : ' ');
         putchar('\n');
     }
 
     puts("Hollow pyramid:");
-    for (int i = 1; i <= n; i++) {
-        for (int s = 0; s < n - i; s++)
+    for (int row = 1; row <= n; row++) {
+        for (int spaces = 0; spaces < n - row; spaces++)
             putchar(' ');
-        for (int j = 1; j <= 2 * i - 1; j++) {
-            if (i == n || j == 1 || j == 2 * i - 1)
+        for (int column = 1; column <= 2 * row - 1; column++) {
+            if (row == n || column == 1 || column == 2 * row - 1)
                 putchar('*');
             else
                 putchar(' ');
