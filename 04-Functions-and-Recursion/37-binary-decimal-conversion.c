@@ -1,6 +1,8 @@
 /* Problem 37: Convert between decimal and binary representations. */
+#include <errno.h>
 #include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 void printBinary(unsigned int value) {
@@ -14,29 +16,36 @@ void printBinary(unsigned int value) {
     }
     if (!started)
         putchar('0');
-    putchar('\n');
+    putchar('\\n');
 }
 
 int main(void) {
-    unsigned int decimal, value = 0;
-    char binary[1024];
+    char decimalInput[128];
+    char *end;
+    unsigned long parsed;
+    unsigned int value = 0;
+    char binary[sizeof(unsigned int) * CHAR_BIT + 1];
 
     printf("Enter a non-negative decimal integer: ");
-    if (scanf("%u", &decimal) != 1)
-        return 1;
-    printf("Binary: ");
-    printBinary(decimal);
-
-    printf("Enter a binary number: ");
-    if (scanf("%1023s", binary) != 1)
+    if (scanf("%127s", decimalInput) != 1 || decimalInput[0] == '-')
         return 1;
 
-    if (strlen(binary) > sizeof(unsigned int) * CHAR_BIT) {
-        puts("Binary input is too long for unsigned int.");
+    errno = 0;
+    parsed = strtoul(decimalInput, &end, 10);
+    if (errno == ERANGE || end == decimalInput || *end != '\\0' ||
+        parsed > UINT_MAX) {
+        puts("Invalid or out-of-range decimal integer.");
         return 1;
     }
 
-    for (size_t i = 0; binary[i] != '\0'; i++) {
+    printf("Binary: ");
+    printBinary((unsigned int)parsed);
+
+    printf("Enter a binary number: ");
+    if (scanf("%s", binary) != 1)
+        return 1;
+
+    for (size_t i = 0; binary[i] != '\\0'; i++) {
         if (binary[i] != '0' && binary[i] != '1') {
             puts("Invalid binary input.");
             return 1;
@@ -49,6 +58,6 @@ int main(void) {
         value = value * 2u + bit;
     }
 
-    printf("Decimal: %u\n", value);
+    printf("Decimal: %u\\n", value);
     return 0;
 }
