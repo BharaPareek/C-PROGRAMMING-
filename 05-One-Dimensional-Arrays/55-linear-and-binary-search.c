@@ -18,6 +18,11 @@ int main(void) {
             free(array);
             return 1;
         }
+        if (i > 0 && array[i] < array[i - 1]) {
+            puts("Binary search requires the array to be sorted in ascending order.");
+            free(array);
+            return 1;
+        }
     }
     if (scanf("%d", &target) != 1) {
         free(array);
@@ -45,7 +50,7 @@ int main(void) {
             right = middle - 1;
     }
 
-    printf("Linear index=%d\nBinary index=%d (array must be sorted)\n", linear, binary);
+    printf("Linear index=%d\nBinary index=%d\n", linear, binary);
     free(array);
     return 0;
 }
