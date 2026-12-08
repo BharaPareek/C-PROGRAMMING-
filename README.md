@@ -23,15 +23,15 @@ The goal of this repository is to document a progressive C learning journey thro
 
 | Folder | Topic | Program range |
 |---|---|---:|
-| [01 — Basics and Conditionals](./01-Basics-and-Conditionals/) | Basics and Conditionals | 01-–10- |
-| [02 — Loops and Number Theory](./02-Loops-and-Number-Theory/) | Loops and Number Theory | 11-–25- |
-| [03 — Patterns](./03-Patterns/) | Patterns | 26-–35- |
-| [04 — Functions and Recursion](./04-Functions-and-Recursion/) | Functions and Recursion | 36-–47- |
-| [05 — One-Dimensional Arrays](./05-One-Dimensional-Arrays/) | One-Dimensional Arrays | 48-–62- |
-| [06 — Two-Dimensional Arrays](./06-Two-Dimensional-Arrays/) | Two-Dimensional Arrays | 63-–74- |
-| [07 — Strings](./07-Strings/) | Strings | 75-–86- |
-| [08 — Pointers and Dynamic Memory](./08-Pointers-and-Dynamic-Memory/) | Pointers and Dynamic Memory | 87-–98- |
-| [09 — Structures, Unions and Enums](./09-Structures-Unions-Enums/) | Structures, Unions and Enums | 99-–108 |
+| [01 — Basics and Conditionals](./01-Basics-and-Conditionals/) | Basics and Conditionals | 01–10 |
+| [02 — Loops and Number Theory](./02-Loops-and-Number-Theory/) | Loops and Number Theory | 11–25 |
+| [03 — Patterns](./03-Patterns/) | Patterns | 26–35 |
+| [04 — Functions and Recursion](./04-Functions-and-Recursion/) | Functions and Recursion | 36–47 |
+| [05 — One-Dimensional Arrays](./05-One-Dimensional-Arrays/) | One-Dimensional Arrays | 48–62 |
+| [06 — Two-Dimensional Arrays](./06-Two-Dimensional-Arrays/) | Two-Dimensional Arrays | 63–74 |
+| [07 — Strings](./07-Strings/) | Strings | 75–86 |
+| [08 — Pointers and Dynamic Memory](./08-Pointers-and-Dynamic-Memory/) | Pointers and Dynamic Memory | 87–98 |
+| [09 — Structures, Unions and Enums](./09-Structures-Unions-Enums/) | Structures, Unions and Enums | 99–108 |
 | [10 — Bitwise Manipulation](./10-Bitwise-Manipulation/) | Bitwise Manipulation | 109–114 |
 | [11 — File Handling and Preprocessor](./11-File-Handling-and-Preprocessor/) | File Handling and Preprocessor | 115–120 |
 
@@ -41,15 +41,15 @@ Each link opens the corresponding source file. Programs are numbered sequentiall
 
 ### Basics and Conditionals
 
-- **01-.** [Swap Two Numbers](./01-Basics-and-Conditionals/01-swap-two-numbers.c)
-- **02-.** [Largest Of Three](./01-Basics-and-Conditionals/02-largest-of-three.c)
-- **03-.** [Character Classification](./01-Basics-and-Conditionals/03-character-classification.c)
-- **04-.** [Leap Year](./01-Basics-and-Conditionals/04-leap-year.c)
-- **05-.** [Electricity Bill](./01-Basics-and-Conditionals/05-electricity-bill.c)
-- **06-.** [Quadratic Roots](./01-Basics-and-Conditionals/06-quadratic-roots.c)
-- **07-.** [Triangle Validation And Type](./01-Basics-and-Conditionals/07-triangle-validation-and-type.c)
-- **08-.** [Switch Calculator](./01-Basics-and-Conditionals/08-switch-calculator.c)
-- **09-.** [Sign Using Bitwise](./01-Basics-and-Conditionals/09-sign-using-bitwise.c)
+- **01.** [Swap Two Numbers](./01-Basics-and-Conditionals/01-swap-two-numbers.c)
+- **02.** [Largest Of Three](./01-Basics-and-Conditionals/02-largest-of-three.c)
+- **03.** [Character Classification](./01-Basics-and-Conditionals/03-character-classification.c)
+- **04.** [Leap Year](./01-Basics-and-Conditionals/04-leap-year.c)
+- **05.** [Electricity Bill](./01-Basics-and-Conditionals/05-electricity-bill.c)
+- **06.** [Quadratic Roots](./01-Basics-and-Conditionals/06-quadratic-roots.c)
+- **07.** [Triangle Validation And Type](./01-Basics-and-Conditionals/07-triangle-validation-and-type.c)
+- **08.** [Switch Calculator](./01-Basics-and-Conditionals/08-switch-calculator.c)
+- **09.** [Sign Using Bitwise](./01-Basics-and-Conditionals/09-sign-using-bitwise.c)
 - **10-.** [Days To Years Weeks](./01-Basics-and-Conditionals/10-days-to-years-weeks.c)
 
 ### Loops and Number Theory
@@ -254,9 +254,9 @@ gcc -std=c11 filename.c -o program -lm
 
 The repository includes a [`.clang-format`](./.clang-format) configuration for consistent formatting.
 
-## Automated build and regression checks
+## Automated build, format, and regression checks
 
-GitHub Actions compiles every standalone C source file on pushes and pull requests using GCC in C11 mode with `-Wall -Wextra -Wpedantic`. The workflow also runs a small regression suite covering important numeric, conversion, and bitwise edge cases.
+GitHub Actions compiles all 120 standalone C source files on pushes and pull requests using GCC in C11 mode with `-Wall -Wextra -Wpedantic`. A separate formatting workflow checks the configured Clang Format style on pull requests. The regression suite runs selected programs with representative inputs and checks expected output; it is not an exhaustive test of every possible input.
 
 Run the regression suite locally from the repository root:
 
@@ -264,7 +264,7 @@ Run the regression suite locally from the repository root:
 python3 tests/smoke_test.py
 ```
 
-See the [workflow file](./.github/workflows/c-build.yml) and [regression tests](./tests/smoke_test.py) for the exact checks.
+See the [build workflow](./.github/workflows/c-build.yml), [format workflow](./.github/workflows/format-c.yml), and [regression tests](./tests/smoke_test.py) for the exact checks.
 
 ## Learning path
 
