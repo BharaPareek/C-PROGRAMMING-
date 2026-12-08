@@ -1,24 +1,36 @@
-/* Problem 20: Find GCD (Euclidean algorithm) and LCM. */
+/* Problem 20: Find GCD (Euclidean algorithm) and LCM safely. */
+#include <limits.h>
 #include <stdio.h>
+
 long long gcd(long long a, long long b) {
     while (b != 0) {
-        long long r = a % b;
+        long long remainder = a % b;
         a = b;
-        b = r;
+        b = remainder;
     }
     return a;
 }
+
 int main(void) {
-    long long a, b, g;
-    printf("Enter two integers: ");
-    if (scanf("%lld %lld", &a, &b) != 2)
-        return 1;
-    if (a < 0 || b < 0) {
-        puts("Please enter non-negative integers.");
+    long long a, b;
+    printf("Enter two non-negative integers: ");
+    if (scanf("%lld %lld", &a, &b) != 2 || a < 0 || b < 0) {
+        puts("Please enter two non-negative integers.");
         return 1;
     }
-    g = gcd(a, b);
-    printf("GCD = %lld\n", g);
-    printf("LCM = %lld\n", (a == 0 || b == 0) ? 0 : (a / g) * b);
+
+    long long divisor = gcd(a, b);
+    printf("GCD = %lld\n", divisor);
+
+    if (a == 0 || b == 0) {
+        puts("LCM = 0");
+    } else {
+        long long reduced = a / divisor;
+        if (reduced > LLONG_MAX / b) {
+            puts("LCM exceeds the range of long long.");
+        } else {
+            printf("LCM = %lld\n", reduced * b);
+        }
+    }
     return 0;
 }
