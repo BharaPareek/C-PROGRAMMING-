@@ -2,26 +2,26 @@
 #include <stdio.h>
 
 int main(void) {
-    int a, b, originalA, originalB, temp;
+    int a, b, temp;
     printf("Enter two integers: ");
     if (scanf("%d %d", &a, &b) != 2) {
         puts("Invalid input.");
         return 1;
     }
 
-    originalA = a;
-    originalB = b;
     temp = a;
     a = b;
     b = temp;
     printf("Using temporary variable: a = %d, b = %d\n", a, b);
 
-    /* Restore the inputs, then use a wider sum to avoid signed int overflow. */
-    a = originalA;
-    b = originalB;
-    long long sum = (long long)a + b;
+    /* Read the original values again for the arithmetic method. */
+    int originalA = b;
+    int originalB = a;
+    long long sum = (long long)originalA + originalB;
+
+    /* The wider sum prevents signed int overflow during addition. */
+    a = (int)(sum - originalA);
     b = (int)(sum - a);
-    a = (int)(sum - b);
     printf("Using arithmetic: a = %d, b = %d\n", a, b);
     return 0;
 }
