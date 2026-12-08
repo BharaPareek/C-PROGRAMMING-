@@ -37,12 +37,18 @@ jobs:
         shell: bash
         env:
           BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
+          CURRENT_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
             git fetch origin "$BASE_REF"
             mapfile -d '' files < <(git diff --name-only -z "origin/$BASE_REF...HEAD" -- '*.c')
+          elif [[ "$EVENT_NAME" == "push" && "$BEFORE_SHA" =~ ^0+$ ]]; then
+            mapfile -d '' files < <(git ls-files -z '*.c')
+          elif [[ "$EVENT_NAME" == "push" ]]; then
+            mapfile -d '' files < <(git diff --name-only -z "$BEFORE_SHA" "$CURRENT_SHA" -- '*.c')
           else
             mapfile -d '' files < <(git ls-files -z '*.c')
           fi
