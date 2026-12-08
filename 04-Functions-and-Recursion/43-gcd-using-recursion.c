@@ -1,6 +1,5 @@
 /* Problem 43: Find GCD recursively using Euclid's algorithm. */
 #include <errno.h>
-#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 
