@@ -38,5 +38,8 @@ jobs:
             echo "::endgroup::"
           done < /tmp/c-sources.txt
 
+      - name: Run regression tests
+        run: python3 tests/smoke_test.py
+
       - name: Report build summary
-        run: echo "Successfully compiled all 120 standalone C programs."
+        run: echo "Successfully compiled all 120 standalone C programs and passed regression tests."
