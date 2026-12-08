@@ -148,7 +148,7 @@ CASES = [
     (
         "01-Basics-and-Conditionals/01-swap-two-numbers.c",
         "12 -7\\n",
-        "Using arithmetic: a = 12, b = -7",
+        "Using arithmetic: a = -7, b = 12",
         0,
     ),
     (
