@@ -256,7 +256,7 @@ The repository includes a [`.clang-format`](./.clang-format) configuration for c
 
 ## Automated build, format, and regression checks
 
-GitHub Actions compiles all 120 standalone C source files on pushes and pull requests using GCC in C11 mode with `-Wall -Wextra -Wpedantic`. The `Format C Sources` workflow applies the configured Clang Format style to C files, while the `C Format Check` workflow independently verifies formatting on pushes and pull requests. The regression suite currently contains 32 representative cases covering numeric logic, input validation, arrays, matrix operations, pointers, and structures. It is not an exhaustive test of every possible input.
+GitHub Actions compiles all 120 standalone C source files on pushes and pull requests using GCC in C11 mode with `-Wall -Wextra -Wpedantic`. The `Format C Sources` workflow applies the configured Clang Format style to C files, while the `C Format Check` workflow independently verifies formatting on pushes and pull requests. The regression suite currently contains 32 representative cases covering numeric logic, floating-point edge cases, input validation, long strings, arrays, matrix operations, pointers, and structures. It is not an exhaustive test of every possible input.
 
 Run the regression suite locally from the repository root:
 
